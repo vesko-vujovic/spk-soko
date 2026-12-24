@@ -1,5 +1,5 @@
 <dl class="podaci">
-  {{ with .Params.duzina }}<div><dt>dužina</dt><dd>{{ replace (string .) "." "," }} km</dd></div>{{ end }}
+  {{ with .Params.duzina }}<div><dt>{{ $.Params.duzina_opis | default "dužina" }}</dt><dd>{{ replace (string .) "." "," }} km</dd></div>{{ end }}
   {{ with .Params.uspon }}<div><dt>uspon</dt><dd>{{ . }} m</dd></div>{{ end }}
   {{ with .Params.vrijeme }}<div><dt>do vrha</dt><dd>{{ . }}</dd></div>{{ end }}
   {{ if .Params.kondiciona }}<div><dt>težina</dt><dd>{{ math.Max (int .Params.kondiciona) (int (.Params.tehnicka | default 0)) }}/10</dd></div>{{ end }}

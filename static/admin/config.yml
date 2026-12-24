@@ -46,6 +46,7 @@ collections:
       - { name: cover, label: Naslovna fotografija, widget: image }
       - { name: cover_opis, label: Šta je na naslovnoj fotografiji, required: false }
       - { name: duzina, label: Dužina (km), widget: number, value_type: float, step: 0.1, min: 0, required: false }
+      - { name: duzina_opis, label: Šta dužina znači, hint: "npr. ukupna dužina ili dužina do vrha", required: false }
       - { name: uspon, label: Ukupni uspon (m), widget: number, min: 0, required: false }
       - { name: najniza, label: Najniža tačka (m), widget: number, required: false }
       - { name: najvisa, label: Najviša tačka (m), widget: number, required: false }
@@ -57,6 +58,7 @@ collections:
       - { name: period, label: Najbolji period, hint: "npr. mart – decembar", required: false }
       - { name: markacija, label: Staza je markirana, widget: boolean, default: true, required: false }
       - { name: pecat, label: Pečat i upisna knjiga na vrhu, widget: boolean, default: false, required: false }
+      - { name: podaci_od, label: Datum ture sa koje su podaci, hint: "Popuni samo za starije opise. Na stranici se pojavi napomena da se provjeri stanje staze.", widget: datetime, type: date, required: false }
       - { name: gpx, label: Link za GPX trek, type: url, required: false }
       - { name: wikiloc, label: Link na Wikiloc, type: url, required: false }
       - &tekst { name: body, label: Opis staze, widget: richtext, required: false, editor_components: [image, table] }

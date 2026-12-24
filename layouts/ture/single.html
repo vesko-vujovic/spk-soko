@@ -14,14 +14,15 @@
           {{ with .Params.period }}<dt>Najbolji period</dt><dd>{{ . }}</dd>{{ end }}
           {{ if .Params.kondiciona }}<dt>Ocjena težine</dt><dd>kondiciona {{ .Params.kondiciona }}/10{{ with .Params.tehnicka }}, tehnička {{ . }}/10{{ end }}</dd>{{ end }}
           {{ if and .Params.najniza .Params.najvisa }}<dt>Visina</dt><dd>od {{ .Params.najniza }} m do {{ .Params.najvisa }} m</dd>{{ end }}
-          <dt>Markacija</dt><dd>{{ if .Params.markacija }}da{{ else }}ne{{ end }}</dd>
+          {{ if isset .Params "markacija" }}<dt>Markacija</dt><dd>{{ if .Params.markacija }}da{{ else }}ne{{ end }}</dd>{{ end }}
           {{ if .Params.pecat }}<dt>Na vrhu</dt><dd>pečat i upisna knjiga</dd>{{ end }}
+          {{ with .Params.podaci_od }}<dt>Podaci</dt><dd>klupska tura, {{ partial "soko/datum.html" (dict "od" .) }} Prije polaska provjeri sadašnje stanje staze.</dd>{{ end }}
         </dl>
       </div>
-      <p class="dugmad">
+      {{ if or .Params.gpx .Params.wikiloc }}<p class="dugmad">
         {{ with .Params.gpx }}<a class="dugme" href="{{ . }}">Preuzmi GPX trek</a>{{ end }}
         {{ with .Params.wikiloc }}<a class="dugme prazno" href="{{ . }}">Mapa na Wikilocu</a>{{ end }}
-      </p>
+      </p>{{ end }}
     </div>
     {{ with .Params.cover }}<div class="naslovna">{{ partial "soko/img.html" (dict "src" . "alt" ($.Params.cover_opis | default "") "eager" true "foto" true "sizes" "(min-width: 900px) 560px, 100vw") }}</div>{{ end }}
   </div>

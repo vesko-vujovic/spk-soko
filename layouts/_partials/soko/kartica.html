@@ -5,7 +5,11 @@
     <h3>{{ .Title }}</h3>
     {{- if $tura }}
     <p>{{ .Params.planina }}{{ with .Params.najvisa }}, {{ . }} m{{ end }}</p>
-    <p class="brojke">{{ with .Params.duzina }}{{ replace (string .) "." "," }} km{{ end }}{{ with .Params.uspon }} · {{ . }} m uspona{{ end }}{{ with .Params.vrijeme }} · {{ . }}{{ end }}</p>
+    {{- $b := slice }}
+    {{- with .Params.duzina }}{{ $b = $b | append (printf "%s km" (replace (string .) "." ",")) }}{{ end }}
+    {{- with .Params.uspon }}{{ $b = $b | append (printf "%v m uspona" .) }}{{ end }}
+    {{- with .Params.vrijeme }}{{ $b = $b | append (printf "%s do vrha" .) }}{{ end }}
+    <p class="brojke">{{ delimit $b " · " }}</p>
     {{- else }}
     {{ with .Params.mjesto }}<p>{{ . }}</p>{{ end }}
     <p class="brojke">{{ with .Params.pocetak }}{{ partial "soko/datum.html" (dict "od" . "do" $.Params.kraj) }}{{ else }}{{ partial "soko/datum.html" (dict "od" .Date) }}{{ end }}</p>
