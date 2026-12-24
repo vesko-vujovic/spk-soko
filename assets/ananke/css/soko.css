@@ -82,8 +82,8 @@ figcaption{color:var(--siva);font-size:16px;margin-top:8px}
 .galerija{margin-bottom:40px}
 .galerija figure{margin:0}
 
-.poziv{position:relative;background:var(--suma);color:#fff;text-align:center;padding:clamp(120px,14vw,200px) 0 clamp(64px,7vw,104px)}
-.poziv .greben{top:-1px;bottom:auto;transform:rotate(180deg)}
+.poziv{position:relative;background:var(--suma);color:#fff;text-align:center;padding:0 0 clamp(64px,7vw,104px)}
+.lovcen{display:block;width:100%;height:clamp(96px,17vw,360px);margin-bottom:clamp(24px,3vw,48px);background:linear-gradient(#fff 98%,var(--suma) 98%);color:var(--suma)}
 .soko .poziv h2{font-size:clamp(40px,5vw,64px)}
 .poziv p{font-size:20px}
 .soko .poziv a.dugme:hover{background:#fff;color:var(--tamna)}
