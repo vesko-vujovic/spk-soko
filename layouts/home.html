@@ -45,7 +45,8 @@
 {{- with $jos }}
 <section class="okvir odjeljak">
   <h2>Još tura, akcija i novosti</h2>
-  <ul class="mreza po-dvije">{{ range first 4 (sort . "Date" "desc") }}{{ partial "soko/kartica.html" . }}{{ end }}</ul>
+  <ul class="mreza po-dvije">{{ range first 6 (sort . "Date" "desc") }}{{ partial "soko/kartica.html" . }}{{ end }}</ul>
+  <p class="dugmad jos"><a class="dugme prazno" href="{{ "akcije/" | relURL }}">Sve akcije</a> <a class="dugme prazno" href="{{ "novosti/" | relURL }}">Sve novosti</a></p>
 </section>
 {{- end }}
 

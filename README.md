@@ -79,7 +79,7 @@ For members without a GitHub account there is [Sveltia CMS Additions](https://sv
   Sveltia CMS shrinks new uploads to 2000 px WebP. GitHub Pages limits a site to 1 GB.
 - A nightly build moves finished trips from "Naredne akcije" to "Ranije akcije".
   GitHub pauses scheduled runs in public repositories after 60 days without activity; any new post still builds the site.
-- All 2026 posts were migrated from the old blog with photos at 2000 px. The Osmogrk photos (2025) and the
+- All 2026 posts and eight older ones were migrated from the old blog with photos at up to 2000 px. The Osmogrk photos (2025) and the
   home page photo are still small copies; replace them with originals.
 
 ## Licences

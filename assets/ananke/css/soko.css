@@ -1,5 +1,5 @@
 /* Izgled sajta SPK Soko. Boje se mijenjaju ovdje. */
-.soko{--tamna:#16232f;--ljubicasta:#45034d;--zuta:#fdc410;--siva:#4a5661;--svijetla:#f1f3f4;
+.soko{--tamna:#16232f;--ljubicasta:#45034d;--suma:#1f4a38;--zuta:#fdc410;--siva:#4a5661;--svijetla:#f1f3f4;
   background:#fff;color:var(--tamna);font:400 18px/1.6 Barlow,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 .soko main{padding-bottom:0}
 .soko h1,.soko h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 .4em;text-wrap:balance}
@@ -82,9 +82,9 @@ figcaption{color:var(--siva);font-size:16px;margin-top:8px}
 .galerija{margin-bottom:40px}
 .soko .galerija{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:28px 20px;margin-bottom:40px}
 .galerija figure{margin:0}
-.soko .galerija img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.soko .galerija img{width:100%;aspect-ratio:1/1;object-fit:cover}
 
-.poziv{position:relative;background:var(--ljubicasta);color:#fff;text-align:center;padding:clamp(120px,14vw,200px) 0 clamp(64px,7vw,104px)}
+.poziv{position:relative;background:var(--suma);color:#fff;text-align:center;padding:clamp(120px,14vw,200px) 0 clamp(64px,7vw,104px)}
 .poziv .greben{top:-1px;bottom:auto;transform:rotate(180deg)}
 .soko .poziv h2{font-size:clamp(40px,5vw,64px)}
 .poziv p{font-size:20px}
@@ -109,3 +109,4 @@ figcaption{color:var(--siva);font-size:16px;margin-top:8px}
 .tabela th,.tabela td{text-align:left;vertical-align:top;padding:9px 16px 9px 0;border-bottom:1px solid #d5dadd}
 .tabela th{color:var(--siva);font-weight:600}
 .tabela:focus-visible{outline:3px solid var(--ljubicasta);outline-offset:3px}
+.soko .jos{margin:44px 0 0}
