@@ -1,0 +1,4 @@
+{{ define "header" }}{{ partial "soko/header.html" . }}{{ end }}
+{{ define "main" }}
+<article class="okvir odjeljak"><h1>{{ .Title }}</h1><div class="tekst">{{ .Content }}</div>{{ partial "soko/galerija.html" . }}</article>
+{{ end }}

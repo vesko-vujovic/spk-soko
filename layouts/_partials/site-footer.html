@@ -1,0 +1,15 @@
+{{- $k := hugo.Data.klub -}}
+<footer class="podnozje" role="contentinfo">
+  <div class="okvir">
+    <div><p><strong>{{ $k.naziv }}</strong></p><p>{{ $k.adresa }}<br>{{ $k.mjesto }}</p></div>
+    <ul>
+      <li><a href="tel:{{ replace $k.telefon " " "" }}">{{ $k.telefon }}</a></li>
+      <li><a href="mailto:{{ $k.email }}">{{ $k.email }}</a></li>
+    </ul>
+    <ul>
+      <li><a href="{{ $k.facebook }}">Facebook</a></li>
+      <li><a href="{{ $k.statut }}">Statut kluba</a></li>
+      <li><a href="{{ $k.donacije }}">Podrži klub donacijom</a></li>
+    </ul>
+  </div>
+</footer>

@@ -1,0 +1,154 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# Obrasci za uređivanje sajta (Sveltia CMS, adresa sajta + /admin/).
+# Opis svih opcija: https://sveltiacms.app/en/docs
+
+backend:
+  name: github
+  # GitHub Actions ovdje sam upiše pravi repozitorijum pri svakoj objavi.
+  repo: KORISNIK/spk-soko
+  branch: main
+  # Kad se uvede prijava dugmetom „Sign In with GitHub“ (README), dodaj adresu servisa:
+  # base_url: https://sveltia-cms-auth.PODDOMEN.workers.dev
+  # auth_methods: [oauth]
+  auth_methods: [token]
+
+media_folder: /assets/images
+public_folder: /images
+
+# Fotografije se pri dodavanju same smanjuju, da repozitorijum ne naraste.
+media_libraries:
+  all:
+    slugify_filename: true
+    transformations:
+      raster_image: { format: webp, quality: 85, width: 2000, height: 2000 }
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  timezone: local
+
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: ture
+    label: Ture
+    label_singular: Tura
+    icon: hiking
+    folder: /content/ture
+    sortable_fields:
+      fields: [date, title, planina]
+      default: { field: date, direction: descending }
+    fields:
+      - { name: title, label: Naziv vrha ili ture }
+      - { name: date, label: Datum objave, widget: datetime, type: date, default: "{{now}}" }
+      - { name: planina, label: Planina, hint: "Uvijek isto napisano, npr. Lovćen. Po ovome radi filter." }
+      - { name: cover, label: Naslovna fotografija, widget: image }
+      - { name: cover_opis, label: Šta je na naslovnoj fotografiji, required: false }
+      - { name: duzina, label: Dužina (km), widget: number, value_type: float, step: 0.1, min: 0, required: false }
+      - { name: uspon, label: Ukupni uspon (m), widget: number, min: 0, required: false }
+      - { name: najniza, label: Najniža tačka (m), widget: number, required: false }
+      - { name: najvisa, label: Najviša tačka (m), widget: number, required: false }
+      - { name: vrijeme, label: Vrijeme do vrha, hint: "npr. 1 h 20 min", required: false }
+      - { name: kondiciona, label: Kondiciona težina (1–10), widget: number, min: 1, max: 10, required: false }
+      - { name: tehnicka, label: Tehnička težina (1–10), widget: number, min: 1, max: 10, required: false }
+      - { name: voda, label: Voda na stazi, hint: "npr. Nema vode na stazi", required: false }
+      - { name: opasnosti, label: Opasnosti na stazi, widget: text, required: false }
+      - { name: period, label: Najbolji period, hint: "npr. mart – decembar", required: false }
+      - { name: markacija, label: Staza je markirana, widget: boolean, default: true, required: false }
+      - { name: pecat, label: Pečat i upisna knjiga na vrhu, widget: boolean, default: false, required: false }
+      - { name: gpx, label: Link za GPX trek, type: url, required: false }
+      - { name: wikiloc, label: Link na Wikiloc, type: url, required: false }
+      - &tekst { name: body, label: Opis staze, widget: richtext, required: false, editor_components: [image, table] }
+      - &galerija
+        name: galerija
+        label: Fotografije
+        label_singular: Fotografija
+        widget: list
+        required: false
+        summary: "{{fields.opis}}"
+        fields:
+          - { name: slika, label: Fotografija, widget: image }
+          - { name: opis, label: Opis fotografije, required: false }
+
+  - name: akcije
+    label: Akcije
+    label_singular: Akcija
+    icon: event
+    folder: /content/akcije
+    sortable_fields:
+      fields: [pocetak, title]
+      default: { field: pocetak, direction: descending }
+    fields:
+      - { name: title, label: Naziv akcije }
+      - { name: date, label: Datum objave, widget: datetime, type: date, default: "{{now}}" }
+      - { name: pocetak, label: Prvi dan akcije, widget: datetime, type: date }
+      - { name: kraj, label: Posljednji dan, hint: "Samo ako akcija traje više dana.", widget: datetime, type: date, required: false }
+      - { name: mjesto, label: Mjesto, required: false }
+      - { name: sazetak, label: Kratak uvod, hint: "Jedna ili dvije rečenice pored naslovne fotografije.", widget: text, required: false }
+      - { name: cover, label: Naslovna fotografija, widget: image, required: false }
+      - { name: cover_opis, label: Šta je na naslovnoj fotografiji, required: false }
+      - { <<: *tekst, label: Najava ili izvještaj }
+      - { name: link, label: Dodatni link, type: url, required: false }
+      - { name: link_tekst, label: Tekst na dugmetu za link, required: false }
+      - *galerija
+
+  - name: novosti
+    label: Novosti
+    label_singular: Novost
+    icon: news
+    folder: /content/novosti
+    sortable_fields:
+      fields: [date, title]
+      default: { field: date, direction: descending }
+    fields:
+      - { name: title, label: Naslov }
+      - { name: date, label: Datum objave, widget: datetime, type: date, default: "{{now}}" }
+      - { name: sazetak, label: Kratak uvod, hint: "Jedna ili dvije rečenice pored naslovne fotografije.", widget: text, required: false }
+      - { name: cover, label: Naslovna fotografija, widget: image, required: false }
+      - { name: cover_opis, label: Šta je na naslovnoj fotografiji, required: false }
+      - { <<: *tekst, label: Tekst }
+      - *galerija
+
+singletons:
+  - name: pocetna
+    label: Početna strana
+    icon: home
+    file: /content/_index.md
+    fields:
+      - { name: title, label: Glavni naslov }
+      - { name: podnaslov, label: Tekst ispod naslova, widget: text, required: false }
+      - { name: naslovna, label: Velika fotografija, widget: image }
+      - { name: naslovna_opis, label: Šta je na fotografiji, required: false }
+  - name: o-klubu
+    label: O klubu
+    icon: groups
+    file: /content/o-klubu.md
+    fields:
+      - { name: title, label: Naslov }
+      - { name: description, label: Opis za pretraživače, required: false }
+      - { <<: *tekst, label: Tekst }
+  - name: clanstvo
+    label: Učlani se
+    icon: person_add
+    file: /content/clanstvo.md
+    fields:
+      - { name: title, label: Naslov }
+      - { name: description, label: Opis za pretraživače, required: false }
+      - { name: layout, widget: hidden, default: clanstvo }
+      - { <<: *tekst, label: Tekst }
+  - name: podaci
+    label: Kontakt i dokumenta
+    icon: contact_phone
+    file: /data/klub.yaml
+    fields:
+      - { name: naziv, label: Naziv kluba }
+      - { name: adresa, label: Adresa }
+      - { name: mjesto, label: Mjesto }
+      - { name: telefon, label: Telefon }
+      - { name: email, label: Mejl, type: email }
+      - { name: facebook, label: Facebook stranica, type: url }
+      - { name: pristupnica, label: Link za pristupnicu, type: url }
+      - { name: statut, label: Link za statut, type: url }
+      - { name: donacije, label: Link za donacije, type: url }
+      - { name: stari_sajt, label: Stari sajt, type: url }

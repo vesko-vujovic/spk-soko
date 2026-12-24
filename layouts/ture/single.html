@@ -1,0 +1,32 @@
+{{ define "header" }}{{ partial "soko/header.html" . }}{{ end }}
+{{ define "main" }}
+<article class="okvir odjeljak">
+  <div class="istaknuto">
+    <div>
+      <h1>{{ .Title }}</h1>
+      <p class="uvod">{{ .Params.planina }}{{ with .Params.najvisa }}, {{ . }} m{{ end }}</p>
+      {{ partial "soko/brojke.html" . }}
+      <div class="upozorenje">
+        <h2>Prije polaska</h2>
+        <dl>
+          {{ with .Params.opasnosti }}<dt>Opasnosti</dt><dd>{{ . }}</dd>{{ end }}
+          {{ with .Params.voda }}<dt>Voda</dt><dd>{{ . }}</dd>{{ end }}
+          {{ with .Params.period }}<dt>Najbolji period</dt><dd>{{ . }}</dd>{{ end }}
+          {{ if .Params.kondiciona }}<dt>Ocjena težine</dt><dd>kondiciona {{ .Params.kondiciona }}/10{{ with .Params.tehnicka }}, tehnička {{ . }}/10{{ end }}</dd>{{ end }}
+          {{ if and .Params.najniza .Params.najvisa }}<dt>Visina</dt><dd>od {{ .Params.najniza }} m do {{ .Params.najvisa }} m</dd>{{ end }}
+          <dt>Markacija</dt><dd>{{ if .Params.markacija }}da{{ else }}ne{{ end }}</dd>
+          {{ if .Params.pecat }}<dt>Na vrhu</dt><dd>pečat i upisna knjiga</dd>{{ end }}
+        </dl>
+      </div>
+      <p class="dugmad">
+        {{ with .Params.gpx }}<a class="dugme" href="{{ . }}">Preuzmi GPX trek</a>{{ end }}
+        {{ with .Params.wikiloc }}<a class="dugme prazno" href="{{ . }}">Mapa na Wikilocu</a>{{ end }}
+      </p>
+    </div>
+    {{ with .Params.cover }}<div class="naslovna">{{ partial "soko/img.html" (dict "src" . "alt" ($.Params.cover_opis | default "") "eager" true "sizes" "(min-width: 900px) 560px, 100vw") }}</div>{{ end }}
+  </div>
+  <div class="tekst"><h2>Opis staze</h2>{{ .Content }}</div>
+  {{ partial "soko/galerija.html" . }}
+  <p class="uvod">Objavljeno: {{ partial "soko/datum.html" (dict "od" .Date) }}</p>
+</article>
+{{ end }}

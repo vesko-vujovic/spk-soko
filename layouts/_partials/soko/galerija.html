@@ -1,0 +1,8 @@
+{{- with .Params.galerija }}
+<h2>Fotografije</h2>
+<ul class="galerija">
+  {{- range . }}{{ if .slika }}
+  <li><figure>{{ partial "soko/img.html" (dict "src" .slika "alt" (.opis | default "") "sizes" "(min-width: 1000px) 400px, (min-width: 600px) 50vw, 100vw") }}{{ with .opis }}<figcaption>{{ . }}</figcaption>{{ end }}</figure></li>
+  {{- end }}{{ end }}
+</ul>
+{{- end }}

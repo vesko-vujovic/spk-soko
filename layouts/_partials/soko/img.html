@@ -1,0 +1,28 @@
+{{- /* Slika iz assets/, automatski smanjena i ispravno okrenuta.
+     Ulaz: src, alt, sizes, class, eager, crop (npr. "4x3") */ -}}
+{{- $src := strings.TrimPrefix "/" (string .src) -}}
+{{- $alt := .alt | default "" -}}
+{{- with resources.Get $src -}}
+  {{- $img := . | images.Filter images.AutoOrient -}}
+  {{- $set := slice -}}
+  {{- $last := "" -}}
+  {{- range slice 480 800 1200 1600 2000 -}}
+    {{- if le . $img.Width -}}
+      {{- $r := $img.Resize (printf "%dx webp" .) -}}
+      {{- $set = $set | append (printf "%s %dw" $r.RelPermalink .) -}}
+      {{- $last = $r -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $max := math.Min $img.Width 2000 | int -}}
+  {{- if not (in (slice 480 800 1200 1600 2000) $max) -}}
+    {{- $last = $img.Resize (printf "%dx webp" $max) -}}
+    {{- $set = $set | append (printf "%s %dw" $last.RelPermalink $max) -}}
+  {{- end -}}
+  <img src="{{ $last.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ $.sizes | default "100vw" }}" width="{{ $last.Width }}" height="{{ $last.Height }}" alt="{{ $alt }}"{{ with $.class }} class="{{ . }}"{{ end }}{{ if $.eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }}>
+{{- else -}}
+  {{- if hasPrefix (string .src) "http" -}}
+    <img src="{{ .src }}" alt="{{ $alt }}" loading="lazy"{{ with $.class }} class="{{ . }}"{{ end }}>
+  {{- else -}}
+    {{- warnf "Slika nije nađena: %s" .src -}}
+  {{- end -}}
+{{- end -}}

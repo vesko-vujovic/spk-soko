@@ -1,0 +1,60 @@
+{{ define "header" }}{{ partial "soko/header.html" . }}{{ end }}
+{{ define "main" }}
+{{- $ture := (where site.RegularPages "Section" "ture").ByDate.Reverse -}}
+{{- $akcije := (where site.RegularPages "Section" "akcije").ByParam "pocetak" -}}
+{{- $danas := now.Format "2006-01-02" -}}
+<section class="hero">
+  {{ partial "soko/img.html" (dict "src" .Params.naslovna "alt" .Params.naslovna_opis "eager" true) }}
+  <div class="hero-tekst">
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Params.podnaslov }}</p>
+    <a class="dugme" href="{{ "ture/" | relURL }}">Pogledaj ture</a>
+  </div>
+  {{ partial "soko/greben.html" . }}
+</section>
+
+{{- $naredne := slice -}}
+{{- range $akcije }}{{ if ge (time.Format "2006-01-02" (.Params.kraj | default .Params.pocetak)) $danas }}{{ $naredne = $naredne | append . }}{{ end }}{{ end }}
+{{- with $naredne }}
+<section class="okvir odjeljak">
+  <h2>Naredne akcije</h2>
+  <ul class="mreza">{{ range first 3 . }}{{ partial "soko/kartica.html" . }}{{ end }}</ul>
+</section>
+{{- end }}
+
+{{- with index $ture 0 }}
+<section class="okvir odjeljak istaknuto">
+  <div>
+    <p class="uvod">Najnoviji opis staze</p>
+    <h2>{{ .Title }}, {{ .Params.planina }}</h2>
+    {{ partial "soko/brojke.html" . }}
+    <p>{{ .Summary | plainify }}</p>
+    <a class="dugme" href="{{ .RelPermalink }}">Cijeli opis staze</a>
+  </div>
+  <a class="istaknuta-slika" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
+    <span>{{ .Params.najvisa }} m</span>
+    {{ partial "soko/img.html" (dict "src" .Params.cover "alt" "" "sizes" "(min-width: 900px) 520px, 100vw") }}
+  </a>
+</section>
+{{- end }}
+
+{{- $jos := slice -}}
+{{- range after 1 $ture }}{{ $jos = $jos | append . }}{{ end -}}
+{{- range $akcije }}{{ if lt (time.Format "2006-01-02" (.Params.kraj | default .Params.pocetak)) $danas }}{{ $jos = $jos | append . }}{{ end }}{{ end }}
+{{- $jos = $jos | append (where site.RegularPages "Section" "novosti") -}}
+{{- with $jos }}
+<section class="okvir odjeljak">
+  <h2>Još tura, akcija i novosti</h2>
+  <ul class="mreza po-dvije">{{ range first 4 (sort . "Date" "desc") }}{{ partial "soko/kartica.html" . }}{{ end }}</ul>
+</section>
+{{- end }}
+
+<section class="poziv">
+  {{ partial "soko/greben.html" . }}
+  <div class="okvir">
+    <h2>Pođi sa nama</h2>
+    <p>Preuzmi pristupnicu, popuni je i javi se klubu.</p>
+    <a class="dugme" href="{{ "clanstvo/" | relURL }}">Kako postati član</a>
+  </div>
+</section>
+{{ end }}

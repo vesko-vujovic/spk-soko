@@ -1,0 +1,18 @@
+<a class="preskoci" href="#sadrzaj">Preskoči na sadržaj</a>
+<header class="traka">
+  <div class="okvir">
+    <a class="znak" href="{{ site.Home.RelPermalink }}">
+      {{- with resources.Get "images/logo.png" }}{{ $l := .Resize "112x webp q90" }}<img src="{{ $l.RelPermalink }}" width="56" height="56" alt="">{{ end -}}
+      <span>{{ site.Title }}</span>
+    </a>
+    <nav aria-label="Glavni meni">
+      <ul>
+        {{- $page := . -}}
+        {{- range site.Menus.glavni }}
+        <li><a href="{{ .URL }}"{{ if .Params.dugme }} class="dugme"{{ end }}{{ if or ($page.IsMenuCurrent .Menu .) (and .Page (eq $page.CurrentSection .Page) $page.Section) }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+  </div>
+</header>
+<span id="sadrzaj" tabindex="-1"></span>

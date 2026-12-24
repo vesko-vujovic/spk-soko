@@ -1,0 +1,9 @@
+{{- $m := slice "januar" "februar" "mart" "april" "maj" "jun" "jul" "avgust" "septembar" "oktobar" "novembar" "decembar" -}}
+{{- $a := time.AsTime .od -}}
+{{- $ma := index $m (sub (int $a.Month) 1) -}}
+{{- with .do -}}
+  {{- $b := time.AsTime . -}}{{- $mb := index $m (sub (int $b.Month) 1) -}}
+  {{- if and (eq $a.Year $b.Year) (eq $a.Month $b.Month) (eq $a.Day $b.Day) -}}{{ $a.Day }}. {{ $ma }} {{ $a.Year }}.
+  {{- else if and (eq $a.Year $b.Year) (eq $a.Month $b.Month) -}}{{ $a.Day }}–{{ $b.Day }}. {{ $ma }} {{ $a.Year }}.
+  {{- else -}}{{ $a.Day }}. {{ $ma }}{{ if ne $a.Year $b.Year }} {{ $a.Year }}.{{ end }} – {{ $b.Day }}. {{ $mb }} {{ $b.Year }}.{{- end -}}
+{{- else -}}{{ $a.Day }}. {{ $ma }} {{ $a.Year }}.{{- end -}}

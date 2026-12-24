@@ -1,0 +1,44 @@
+# Osnovna podešavanja sajta. baseURL se na GitHubu postavlja automatski.
+baseURL: "https://example.org/"
+title: "SPK Soko Cetinje"
+theme: ananke
+defaultContentLanguage: sr
+languages:
+  sr:
+    label: Crnogorski
+    locale: sr-Latn-ME
+    weight: 1
+timeZone: Europe/Podgorica
+enableRobotsTXT: true
+# Najave akcija smiju imati datum u budućnosti.
+buildFuture: true
+disableKinds: [taxonomy, term]
+summaryLength: 30
+
+imaging:
+  resampleFilter: Lanczos
+  webp:
+    quality: 78
+
+params:
+  description: "Sportski planinarski klub „Soko“ Cetinje: opisi staza, akcije i članstvo."
+  body_classes: soko
+  images: [images/lovcen.jpg]
+  ananke:
+    custom_css: [soko.css]
+    copy_code: false
+    show_recent_posts: false
+
+menus:
+  glavni:
+    - { name: Ture, pageRef: /ture, weight: 1 }
+    - { name: Akcije, pageRef: /akcije, weight: 2 }
+    - { name: Novosti, pageRef: /novosti, weight: 3 }
+    - { name: O klubu, pageRef: /o-klubu, weight: 4 }
+    - { name: Kontakt, pageRef: /kontakt, weight: 5 }
+    - { name: Učlani se, pageRef: /clanstvo, weight: 6, params: { dugme: true } }
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: false

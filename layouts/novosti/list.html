@@ -1,0 +1,8 @@
+{{ define "header" }}{{ partial "soko/header.html" . }}{{ end }}
+{{ define "main" }}
+<div class="okvir odjeljak">
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p class="uvod">{{ . }}</p>{{ end }}
+  <ul class="mreza">{{ range .RegularPages.ByDate.Reverse }}{{ partial "soko/kartica.html" . }}{{ end }}</ul>
+</div>
+{{ end }}

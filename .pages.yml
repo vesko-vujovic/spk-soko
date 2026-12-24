@@ -1,0 +1,119 @@
+# Obrasci koje članovi vide u Pages CMS-u (app.pagescms.org).
+# Opis svih opcija: https://pagescms.org/docs/reference/
+media:
+  input: assets/images
+  output: /images
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: ture
+    label: Ture
+    type: collection
+    path: content/ture
+    exclude: [_index.md]
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [title, planina, date]
+    fields:
+      - { name: title, label: Naziv vrha ili ture, type: string, required: true }
+      - { name: date, label: Datum objave, type: date, required: true }
+      - { name: planina, label: Planina, type: string, required: true, description: "Uvijek isto napisano, npr. Lovćen. Po ovome radi filter." }
+      - { name: cover, label: Naslovna fotografija, type: image, required: true }
+      - { name: cover_opis, label: Šta je na naslovnoj fotografiji, type: string }
+      - { name: duzina, label: Dužina (km), type: number }
+      - { name: uspon, label: Ukupni uspon (m), type: number }
+      - { name: najniza, label: Najniža tačka (m), type: number }
+      - { name: najvisa, label: Najviša tačka (m), type: number }
+      - { name: vrijeme, label: Vrijeme do vrha, type: string, description: "npr. 1 h 20 min" }
+      - { name: kondiciona, label: Kondiciona težina (1–10), type: number }
+      - { name: tehnicka, label: Tehnička težina (1–10), type: number }
+      - { name: voda, label: Voda na stazi, type: string, description: "npr. Nema vode na stazi" }
+      - { name: opasnosti, label: Opasnosti na stazi, type: text }
+      - { name: period, label: Najbolji period, type: string, description: "npr. mart – decembar" }
+      - { name: markacija, label: Staza je markirana, type: boolean, default: true }
+      - { name: pecat, label: Pečat i upisna knjiga na vrhu, type: boolean, default: false }
+      - { name: gpx, label: Link za GPX trek, type: string }
+      - { name: wikiloc, label: Link na Wikiloc, type: string }
+      - { name: body, label: Opis staze, type: rich-text }
+      - name: galerija
+        label: Fotografije
+        type: object
+        list: true
+        fields:
+          - { name: slika, label: Fotografija, type: image }
+          - { name: opis, label: Opis fotografije, type: string }
+
+  - name: akcije
+    label: Akcije
+    type: collection
+    path: content/akcije
+    exclude: [_index.md]
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [title, pocetak, mjesto]
+    fields:
+      - { name: title, label: Naziv akcije, type: string, required: true }
+      - { name: date, label: Datum objave, type: date, required: true }
+      - { name: pocetak, label: Prvi dan akcije, type: date, required: true }
+      - { name: kraj, label: Posljednji dan (ako traje više dana), type: date }
+      - { name: mjesto, label: Mjesto, type: string }
+      - { name: cover, label: Naslovna fotografija, type: image }
+      - { name: cover_opis, label: Šta je na naslovnoj fotografiji, type: string }
+      - { name: body, label: Najava ili izvještaj, type: rich-text }
+      - { name: link, label: Dodatni link, type: string }
+      - { name: link_tekst, label: Tekst na dugmetu za link, type: string }
+      - name: galerija
+        label: Fotografije
+        type: object
+        list: true
+        fields:
+          - { name: slika, label: Fotografija, type: image }
+          - { name: opis, label: Opis fotografije, type: string }
+
+  - name: pocetna
+    label: Početna strana
+    type: file
+    path: content/_index.md
+    fields:
+      - { name: title, label: Glavni naslov, type: string, required: true }
+      - { name: podnaslov, label: Tekst ispod naslova, type: text }
+      - { name: naslovna, label: Velika fotografija, type: image, required: true }
+      - { name: naslovna_opis, label: Šta je na fotografiji, type: string }
+
+  - name: o-klubu
+    label: O klubu
+    type: file
+    path: content/o-klubu.md
+    fields:
+      - { name: title, label: Naslov, type: string }
+      - { name: body, label: Tekst, type: rich-text }
+
+  - name: clanstvo
+    label: Učlani se
+    type: file
+    path: content/clanstvo.md
+    fields:
+      - { name: title, label: Naslov, type: string }
+      - { name: body, label: Tekst, type: rich-text }
+
+  - name: podaci
+    label: Kontakt i dokumenta
+    type: file
+    path: data/klub.yaml
+    fields:
+      - { name: naziv, label: Naziv kluba, type: string }
+      - { name: adresa, label: Adresa, type: string }
+      - { name: mjesto, label: Mjesto, type: string }
+      - { name: telefon, label: Telefon, type: string }
+      - { name: email, label: Mejl, type: string }
+      - { name: facebook, label: Facebook stranica, type: string }
+      - { name: pristupnica, label: Link za pristupnicu, type: string }
+      - { name: statut, label: Link za statut, type: string }
+      - { name: donacije, label: Link za donacije, type: string }

@@ -1,0 +1,13 @@
+{{ define "header" }}{{ partial "soko/header.html" . }}{{ end }}
+{{ define "main" }}
+{{- $danas := now.Format "2006-01-02" -}}{{- $n := slice -}}{{- $r := slice -}}
+{{- range .RegularPages.ByParam "pocetak" }}{{ if ge (time.Format "2006-01-02" (.Params.kraj | default .Params.pocetak)) $danas }}{{ $n = $n | append . }}{{ else }}{{ $r = $r | append . }}{{ end }}{{ end }}
+<div class="okvir odjeljak">
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p class="uvod">{{ . }}</p>{{ end }}
+  <h2>Naredne akcije</h2>
+  {{ if $n }}<ul class="mreza">{{ range $n }}{{ partial "soko/kartica.html" . }}{{ end }}</ul>
+  {{ else }}<p>Trenutno nema najavljenih akcija. Novosti objavljujemo i na <a href="{{ hugo.Data.klub.facebook }}">Facebook stranici kluba</a>.</p>{{ end }}
+  {{ with $r }}<h2>Ranije akcije</h2><ul class="mreza">{{ range collections.Reverse . }}{{ partial "soko/kartica.html" . }}{{ end }}</ul>{{ end }}
+</div>
+{{ end }}

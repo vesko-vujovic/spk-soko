@@ -1,0 +1,10 @@
+{{- partials.Include "hook.html" (dict "hook" "head-end" "context" .) -}}
+<style>
+{{- $f := slice (dict "n" "Barlow" "f" "barlow" "w" 400) (dict "n" "Barlow" "f" "barlow" "w" 600) (dict "n" "DM Serif Display" "f" "dm-serif-display" "w" 400) }}
+{{- range $f }}
+@font-face{font-family:"{{ .n | safeCSS }}";font-weight:{{ .w }};font-display:swap;src:url("{{ relURL (printf "fonts/%s-latin-%d-normal.woff2" .f .w) | safeURL }}") format("woff2")}
+@font-face{font-family:"{{ .n | safeCSS }}";font-weight:{{ .w }};font-display:swap;src:url("{{ relURL (printf "fonts/%s-latin-ext-%d-normal.woff2" .f .w) | safeURL }}") format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+2020-20C0}
+{{- end }}
+</style>
+{{- with resources.Get "images/logo.png" }}{{ with .Resize "64x png" }}
+<link rel="icon" type="image/png" href="{{ .RelPermalink }}">{{ end }}{{ end }}

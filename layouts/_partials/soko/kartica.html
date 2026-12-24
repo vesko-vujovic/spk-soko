@@ -1,0 +1,14 @@
+{{- $tura := eq .Section "ture" -}}
+<li class="kartica"{{ if $tura }} data-planina="{{ .Params.planina }}" data-tezina="{{ partial "soko/tezina.html" . }}"{{ end }}>
+  <a href="{{ .RelPermalink }}">
+    <div class="slika">{{ with .Params.cover }}{{ partial "soko/img.html" (dict "src" . "alt" ($.Params.cover_opis | default "") "sizes" "(min-width: 1000px) 560px, 100vw") }}{{ end }}</div>
+    <h3>{{ .Title }}</h3>
+    {{- if $tura }}
+    <p>{{ .Params.planina }}{{ with .Params.najvisa }}, {{ . }} m{{ end }}</p>
+    <p class="brojke">{{ with .Params.duzina }}{{ replace (string .) "." "," }} km{{ end }}{{ with .Params.uspon }} · {{ . }} m uspona{{ end }}{{ with .Params.vrijeme }} · {{ . }}{{ end }}</p>
+    {{- else }}
+    {{ with .Params.mjesto }}<p>{{ . }}</p>{{ end }}
+    <p class="brojke">{{ with .Params.pocetak }}{{ partial "soko/datum.html" (dict "od" . "do" $.Params.kraj) }}{{ else }}{{ partial "soko/datum.html" (dict "od" .Date) }}{{ end }}</p>
+    {{- end }}
+  </a>
+</li>

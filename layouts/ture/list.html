@@ -1,0 +1,31 @@
+{{ define "header" }}{{ partial "soko/header.html" . }}{{ end }}
+{{ define "main" }}
+<div class="okvir odjeljak">
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p class="uvod">{{ . }}</p>{{ end }}
+  {{- $planine := slice -}}
+  {{- range .RegularPages }}{{ with .Params.planina }}{{ $planine = $planine | append . }}{{ end }}{{ end }}
+  <form class="filter" hidden>
+    <label>Planina <select name="planina"><option value="">sve</option>{{ range sort (uniq $planine) }}<option>{{ . }}</option>{{ end }}</select></label>
+    <label>Težina <select name="tezina"><option value="">sve</option><option value="1-3">1–3 od 10</option><option value="4-6">4–6 od 10</option><option value="7-10">7–10 od 10</option></select></label>
+    <p role="status"></p>
+  </form>
+  <ul class="mreza">{{ range .RegularPages.ByDate.Reverse }}{{ partial "soko/kartica.html" . }}{{ end }}</ul>
+</div>
+<script>
+(function () {
+  var f = document.querySelector('.filter'), s = f.querySelector('[role=status]');
+  var k = Array.prototype.slice.call(document.querySelectorAll('.kartica'));
+  f.hidden = false;
+  f.addEventListener('submit', function (e) { e.preventDefault(); });
+  f.addEventListener('change', function () {
+    var p = f.planina.value, t = f.tezina.value, n = 0;
+    k.forEach(function (li) {
+      var da = (!p || li.dataset.planina === p) && (!t || li.dataset.tezina === t);
+      li.hidden = !da; if (da) n++;
+    });
+    s.textContent = n ? 'Broj tura: ' + n : 'Nema tura za ovaj izbor. Promijeni planinu ili težinu.';
+  });
+})();
+</script>
+{{ end }}

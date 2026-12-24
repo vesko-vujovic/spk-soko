@@ -1,0 +1,5 @@
+{{- /* Grupa za filter, računa se po težoj od dvije ocjene */ -}}
+{{- $t := math.Max (int (.Params.kondiciona | default 0)) (int (.Params.tehnicka | default 0)) -}}
+{{- $k := "nepoznato" -}}
+{{- if ge $t 7 }}{{ $k = "7-10" }}{{ else if ge $t 4 }}{{ $k = "4-6" }}{{ else if ge $t 1 }}{{ $k = "1-3" }}{{ end -}}
+{{- return $k -}}

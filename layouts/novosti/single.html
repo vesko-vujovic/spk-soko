@@ -1,0 +1,15 @@
+{{ define "header" }}{{ partial "soko/header.html" . }}{{ end }}
+{{ define "main" }}
+<article class="okvir odjeljak">
+  <div class="istaknuto">
+    <div>
+      <h1>{{ .Title }}</h1>
+      <p class="uvod">Objavljeno: {{ partial "soko/datum.html" (dict "od" .Date) }}</p>
+      {{ with .Params.sazetak }}<p>{{ . }}</p>{{ end }}
+    </div>
+    {{ with .Params.cover }}<div class="naslovna">{{ partial "soko/img.html" (dict "src" . "alt" ($.Params.cover_opis | default "") "eager" true "sizes" "(min-width: 900px) 560px, 100vw") }}</div>{{ end }}
+  </div>
+  <div class="tekst">{{ .Content }}</div>
+  {{ partial "soko/galerija.html" . }}
+</article>
+{{ end }}

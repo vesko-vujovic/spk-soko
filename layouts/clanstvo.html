@@ -1,0 +1,6 @@
+{{ define "header" }}{{ partial "soko/header.html" . }}{{ end }}
+{{ define "main" }}{{ $k := hugo.Data.klub }}
+<article class="okvir odjeljak"><h1>{{ .Title }}</h1><div class="tekst">{{ .Content }}</div>
+<p class="dugmad"><a class="dugme" href="{{ $k.pristupnica }}">Preuzmi pristupnicu</a> <a class="dugme prazno" href="{{ $k.statut }}">Statut kluba</a></p>
+<p><a href="tel:{{ replace $k.telefon " " "" }}">{{ $k.telefon }}</a><br><a href="mailto:{{ $k.email }}">{{ $k.email }}</a></p></article>
+{{ end }}

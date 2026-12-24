@@ -1,0 +1,19 @@
+{{ define "header" }}{{ partial "soko/header.html" . }}{{ end }}
+{{ define "main" }}
+{{- /* Duži izvještaj ide ispod naslovne fotografije, a kratka najava pored nje. */ -}}
+{{- $dugo := or .Params.sazetak (gt .WordCount 150) }}
+<article class="okvir odjeljak">
+  <div class="istaknuto">
+    <div>
+      <h1>{{ .Title }}</h1>
+      <p class="uvod">{{ with .Params.pocetak }}{{ partial "soko/datum.html" (dict "od" . "do" $.Params.kraj) }}{{ end }}{{ with .Params.mjesto }}<br>{{ . }}{{ end }}</p>
+      {{ with .Params.sazetak }}<p>{{ . }}</p>{{ end }}
+      {{ if not $dugo }}<div class="tekst">{{ .Content }}</div>{{ end }}
+      {{ with .Params.link }}<p><a class="dugme" href="{{ . }}">{{ $.Params.link_tekst | default "Više informacija" }}</a></p>{{ end }}
+    </div>
+    {{ with .Params.cover }}<div class="naslovna">{{ partial "soko/img.html" (dict "src" . "alt" ($.Params.cover_opis | default "") "eager" true "sizes" "(min-width: 900px) 560px, 100vw") }}</div>{{ end }}
+  </div>
+  {{ if $dugo }}<div class="tekst">{{ .Content }}</div>{{ end }}
+  {{ partial "soko/galerija.html" . }}
+</article>
+{{ end }}

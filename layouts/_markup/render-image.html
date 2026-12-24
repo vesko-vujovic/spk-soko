@@ -1,0 +1,4 @@
+<figure class="u-tekstu">
+  {{- partial "soko/img.html" (dict "src" .Destination "alt" .Text "sizes" "(min-width: 760px) 720px, 100vw") -}}
+  {{- with .Title }}<figcaption>{{ . }}</figcaption>{{ end -}}
+</figure>
