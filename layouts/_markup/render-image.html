@@ -1,4 +1,5 @@
+{{- /* Opis fotografije se prikazuje i ispod nje. */ -}}
 <figure class="u-tekstu">
-  {{- partial "soko/img.html" (dict "src" .Destination "alt" .Text "sizes" "(min-width: 760px) 720px, 100vw") -}}
-  {{- with .Title }}<figcaption>{{ . }}</figcaption>{{ end -}}
+  {{- partial "soko/img.html" (dict "src" .Destination "alt" .PlainText "foto" true "sizes" "(min-width: 760px) 720px, 100vw") -}}
+  {{- with .Title | default .PlainText }}<figcaption>{{ . }}</figcaption>{{ end -}}
 </figure>

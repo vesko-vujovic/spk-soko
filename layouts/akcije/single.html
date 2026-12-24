@@ -2,7 +2,7 @@
 {{ define "main" }}
 {{- /* Duži izvještaj ide ispod naslovne fotografije, a kratka najava pored nje. */ -}}
 {{- $dugo := or .Params.sazetak (gt .WordCount 150) }}
-<article class="okvir odjeljak">
+<article class="okvir odjeljak{{ if $dugo }} clanak{{ end }}">
   <div class="istaknuto">
     <div>
       <h1>{{ .Title }}</h1>
@@ -11,7 +11,7 @@
       {{ if not $dugo }}<div class="tekst">{{ .Content }}</div>{{ end }}
       {{ with .Params.link }}<p><a class="dugme" href="{{ . }}">{{ $.Params.link_tekst | default "Više informacija" }}</a></p>{{ end }}
     </div>
-    {{ with .Params.cover }}<div class="naslovna">{{ partial "soko/img.html" (dict "src" . "alt" ($.Params.cover_opis | default "") "eager" true "sizes" "(min-width: 900px) 560px, 100vw") }}</div>{{ end }}
+    {{ with .Params.cover }}<div class="naslovna">{{ partial "soko/img.html" (dict "src" . "alt" ($.Params.cover_opis | default "") "eager" true "foto" true "sizes" "(min-width: 900px) 560px, 100vw") }}</div>{{ end }}
   </div>
   {{ if $dugo }}<div class="tekst">{{ .Content }}</div>{{ end }}
   {{ partial "soko/galerija.html" . }}

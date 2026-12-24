@@ -1,5 +1,6 @@
 {{- /* Slika iz assets/, automatski smanjena i ispravno okrenuta.
-     Ulaz: src, alt, sizes, class, eager, crop (npr. "4x3") */ -}}
+     Ulaz: src, alt, sizes, class, eager, crop (npr. "4x3"),
+     foto: true = klik otvara veliku fotografiju */ -}}
 {{- $src := strings.TrimPrefix "/" (string .src) -}}
 {{- $alt := .alt | default "" -}}
 {{- with resources.Get $src -}}
@@ -18,7 +19,9 @@
     {{- $last = $img.Resize (printf "%dx webp" $max) -}}
     {{- $set = $set | append (printf "%s %dw" $last.RelPermalink $max) -}}
   {{- end -}}
+  {{- if $.foto }}<a class="foto" href="{{ $last.RelPermalink }}" {{ printf `style="--odnos:%.4f"` (div (float $last.Width) $last.Height) | safeHTMLAttr }}>{{ end }}
   <img src="{{ $last.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ $.sizes | default "100vw" }}" width="{{ $last.Width }}" height="{{ $last.Height }}" alt="{{ $alt }}"{{ with $.class }} class="{{ . }}"{{ end }}{{ if $.eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }}>
+  {{- if $.foto }}</a>{{ end }}
 {{- else -}}
   {{- if hasPrefix (string .src) "http" -}}
     <img src="{{ .src }}" alt="{{ $alt }}" loading="lazy"{{ with $.class }} class="{{ . }}"{{ end }}>

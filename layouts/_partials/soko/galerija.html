@@ -2,7 +2,7 @@
 <h2>Fotografije</h2>
 <ul class="galerija">
   {{- range . }}{{ if .slika }}
-  <li><figure>{{ partial "soko/img.html" (dict "src" .slika "alt" (.opis | default "") "sizes" "(min-width: 1000px) 400px, (min-width: 600px) 50vw, 100vw") }}{{ with .opis }}<figcaption>{{ . }}</figcaption>{{ end }}</figure></li>
+  <li{{ with resources.Get (strings.TrimPrefix "/" .slika) }}{{ with images.Filter images.AutoOrient . }} {{ printf `style="--odnos:%.4f"` (div (float .Width) .Height) | safeHTMLAttr }}{{ end }}{{ end }}><figure>{{ partial "soko/img.html" (dict "src" .slika "alt" (.opis | default "") "foto" true "sizes" "(min-width: 1000px) 480px, (min-width: 600px) 50vw, 100vw") }}{{ with .opis }}<figcaption>{{ . }}</figcaption>{{ end }}</figure></li>
   {{- end }}{{ end }}
 </ul>
 {{- end }}

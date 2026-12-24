@@ -8,3 +8,5 @@
 </style>
 {{- with resources.Get "images/logo.png" }}{{ with .Resize "64x png" }}
 <link rel="icon" type="image/png" href="{{ .RelPermalink }}">{{ end }}{{ end }}
+{{- if .IsPage }}{{ with resources.Get "js/fotografije.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}{{ end }}

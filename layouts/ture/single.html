@@ -1,6 +1,6 @@
 {{ define "header" }}{{ partial "soko/header.html" . }}{{ end }}
 {{ define "main" }}
-<article class="okvir odjeljak">
+<article class="okvir odjeljak clanak">
   <div class="istaknuto">
     <div>
       <h1>{{ .Title }}</h1>
@@ -23,7 +23,7 @@
         {{ with .Params.wikiloc }}<a class="dugme prazno" href="{{ . }}">Mapa na Wikilocu</a>{{ end }}
       </p>
     </div>
-    {{ with .Params.cover }}<div class="naslovna">{{ partial "soko/img.html" (dict "src" . "alt" ($.Params.cover_opis | default "") "eager" true "sizes" "(min-width: 900px) 560px, 100vw") }}</div>{{ end }}
+    {{ with .Params.cover }}<div class="naslovna">{{ partial "soko/img.html" (dict "src" . "alt" ($.Params.cover_opis | default "") "eager" true "foto" true "sizes" "(min-width: 900px) 560px, 100vw") }}</div>{{ end }}
   </div>
   <div class="tekst"><h2>Opis staze</h2>{{ .Content }}</div>
   {{ partial "soko/galerija.html" . }}
