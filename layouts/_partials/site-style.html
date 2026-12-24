@@ -1,0 +1,8 @@
+{{- /* Zamjenjuje partial iz teme. Ime fajla je stalno (main.css), pa ga nađe i stranica
+       zapamćena u pregledaču prije nove objave. ?v= se mijenja kad se promijeni sadržaj. */ -}}
+{{- $css := slice -}}
+{{- range slice "_tachyons.css" "_code.css" "_hugo-internal-templates.css" "_social-icons.css" "_styles.css" }}{{ with resources.Get (print "ananke/css/" .) }}{{ $css = $css | append . }}{{ end }}{{ end -}}
+{{- range site.Params.ananke.custom_css }}{{ $css = $css | append (resources.Get (print "ananke/css/" .)) }}{{ end -}}
+{{- with $css | resources.Concat "ananke/css/theme.css" | css.Build (dict "minify" true "targetPath" "ananke/css/main.css") }}
+<link rel="stylesheet" href="{{ .RelPermalink }}?v={{ substr (.Content | sha256) 0 10 }}">
+{{- end }}
